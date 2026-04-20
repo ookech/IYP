@@ -1,0 +1,15 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Add Opportunity</h1>
+    <p class="page-subtitle">Share a new job, project, or event with the alumni community.</p>
+</div>
+<div class="form-panel">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+{% endblock %}

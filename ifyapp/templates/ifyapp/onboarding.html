@@ -1,0 +1,113 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Welcome to Your Onboarding</h1>
+    <p class="page-subtitle">Complete a few quick steps so your profile stands out.</p>
+</div>
+<div class="content-panel">
+    <div class="onboarding-steps mb-4">
+        <div class="step step-active" data-step="1">
+            <h4>Step 1: Tell Us About Yourself</h4>
+            <p>Share your cohort, graduation year, and location.</p>
+        </div>
+        <div class="step" data-step="2">
+            <h4>Step 2: Highlight Your Skills</h4>
+            <p>Add your skills, LinkedIn, and GitHub so others can find you.</p>
+        </div>
+        <div class="step" data-step="3">
+            <h4>Step 3: Upload a Profile Picture</h4>
+            <p>Upload a photo to make your profile more personal.</p>
+        </div>
+    </div>
+
+    <form id="onboarding-form" method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="onboarding-panel" data-panel="1">
+            <div class="mb-3">
+                {{ form.cohort.label_tag }}
+                {{ form.cohort }}
+            </div>
+            <div class="mb-3">
+                {{ form.graduation_year.label_tag }}
+                {{ form.graduation_year }}
+            </div>
+            <div class="mb-3">
+                {{ form.location.label_tag }}
+                {{ form.location }}
+            </div>
+        </div>
+
+        <div class="onboarding-panel d-none" data-panel="2">
+            <div class="mb-3">
+                {{ form.skills.label_tag }}
+                {{ form.skills }}
+            </div>
+            <div class="mb-3">
+                {{ form.linkedin.label_tag }}
+                {{ form.linkedin }}
+            </div>
+            <div class="mb-3">
+                {{ form.github.label_tag }}
+                {{ form.github }}
+            </div>
+        </div>
+
+        <div class="onboarding-panel d-none" data-panel="3">
+            <div class="mb-3">
+                {{ form.bio.label_tag }}
+                {{ form.bio }}
+            </div>
+            <div class="mb-3">
+                {{ form.profile_picture.label_tag }}
+                {{ form.profile_picture }}
+            </div>
+        </div>
+
+        <div class="d-flex justify-content-between mt-4">
+            <button type="button" id="back-button" class="btn btn-outline-secondary" disabled>Back</button>
+            <button type="button" id="next-button" class="btn btn-primary">Next</button>
+            <button type="submit" id="submit-button" class="btn btn-success d-none">Finish</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const panels = document.querySelectorAll('.onboarding-panel');
+        const steps = document.querySelectorAll('.step');
+        const backButton = document.getElementById('back-button');
+        const nextButton = document.getElementById('next-button');
+        const submitButton = document.getElementById('submit-button');
+        let currentStep = 1;
+
+        function updateStep() {
+            panels.forEach(panel => {
+                panel.classList.toggle('d-none', parseInt(panel.dataset.panel) !== currentStep);
+            });
+            steps.forEach(step => {
+                step.classList.toggle('step-active', parseInt(step.dataset.step) === currentStep);
+            });
+            backButton.disabled = currentStep === 1;
+            nextButton.classList.toggle('d-none', currentStep === panels.length);
+            submitButton.classList.toggle('d-none', currentStep !== panels.length);
+        }
+
+        nextButton.addEventListener('click', function () {
+            if (currentStep < panels.length) {
+                currentStep += 1;
+                updateStep();
+            }
+        });
+
+        backButton.addEventListener('click', function () {
+            if (currentStep > 1) {
+                currentStep -= 1;
+                updateStep();
+            }
+        });
+
+        updateStep();
+    });
+</script>
+{% endblock %}

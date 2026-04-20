@@ -1,0 +1,15 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Edit Profile</h1>
+    <p class="page-subtitle">Update your alumni profile details for better networking.</p>
+</div>
+<div class="form-panel">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Save</button>
+    </form>
+</div>
+{% endblock %}

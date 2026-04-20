@@ -1,0 +1,24 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Opportunities</h1>
+    <p class="page-subtitle">Share roles, projects, or events with the alumni network.</p>
+</div>
+<div class="content-panel">
+    <a href="{% url 'add_opportunity' %}" class="btn btn-primary mb-3">Add Opportunity</a>
+    {% for opp in opportunities %}
+    <div class="card mb-3">
+        <div class="card-body">
+            <h5 class="card-title">{{ opp.title }}</h5>
+            <p class="card-text">{{ opp.description }}</p>
+            <p><strong>Type:</strong> {{ opp.get_type_display }}</p>
+            <p><strong>Contact:</strong> {{ opp.contact_info }}</p>
+            <small class="text-muted">Posted by {{ opp.posted_by.username }} on {{ opp.date_posted }}</small>
+        </div>
+    </div>
+    {% empty %}
+    <p>No opportunities yet.</p>
+    {% endfor %}
+</div>
+{% endblock %}

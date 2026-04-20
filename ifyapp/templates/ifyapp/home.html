@@ -1,0 +1,310 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div id="splash-screen" class="splash-screen show">
+    <div class="splash-inner text-center">
+        <div class="splash-logo">
+            <i class="fas fa-network-wired"></i>
+            IYF Alumni Networking Platform
+        </div>
+        <p class="splash-subtitle">Connecting bootcamp graduates across all cohorts</p>
+        <div class="splash-loader">
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+</div>
+
+<div id="home-content" class="home-content">
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title">
+                    <span class="hero-highlight">Welcome</span> to the Future of Alumni Networking
+                </h1>
+                <p class="hero-subtitle">
+                    Connect with fellow graduates, discover career opportunities, and build lasting relationships beyond the bootcamp experience.
+                </p>
+                <div class="hero-actions">
+                    {% if not user.is_authenticated %}
+                        <a class="btn btn-primary btn-xl" href="{% url 'register' %}">
+                            <i class="fas fa-user-plus"></i> Join the Network
+                        </a>
+                        <a class="btn btn-outline-primary btn-xl ms-3" href="{% url 'login' %}">
+                            <i class="fas fa-sign-in-alt"></i> Sign In
+                        </a>
+                    {% else %}
+                        <a class="btn btn-primary btn-xl" href="{% url 'profile_list' %}">
+                            <i class="fas fa-users"></i> Explore Alumni
+                        </a>
+                        <a class="btn btn-outline-primary btn-xl ms-3" href="{% url 'edit_profile' %}">
+                            <i class="fas fa-user-edit"></i> Complete Your Profile
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="network-animation">
+                    <div class="node node-1"></div>
+                    <div class="node node-2"></div>
+                    <div class="node node-3"></div>
+                    <div class="node node-4"></div>
+                    <div class="connection connection-1"></div>
+                    <div class="connection connection-2"></div>
+                    <div class="connection connection-3"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-number">{{ alumni_count|default:"150+" }}</div>
+                        <div class="stat-label">Alumni Members</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-number">{{ opportunities_count|default:"25+" }}</div>
+                        <div class="stat-label">Career Opportunities</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <div class="stat-number">{{ posts_count|default:"300+" }}</div>
+                        <div class="stat-label">Community Posts</div>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div class="stat-number">{{ connections_count|default:"500+" }}</div>
+                        <div class="stat-label">Connections Made</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Choose IYF Network?</h2>
+                <p class="section-subtitle">Discover the features that make our platform the perfect place for alumni connections</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <h3>Professional Networking</h3>
+                        <p>Connect with alumni from all cohorts and build meaningful professional relationships that last beyond graduation.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-search"></i>
+                        </div>
+                        <h3>Opportunity Discovery</h3>
+                        <p>Find job openings, freelance projects, and career advancement opportunities shared by our community.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>Community Discussions</h3>
+                        <p>Engage in meaningful conversations, share experiences, and get advice from fellow bootcamp graduates.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Skill Development</h3>
+                        <p>Continue learning and growing through shared resources, tutorials, and collaborative projects.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <h3>Events & Meetups</h3>
+                        <p>Stay updated on alumni events, virtual meetups, and networking opportunities in your area.</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3>Secure & Private</h3>
+                        <p>Your data is protected with enterprise-grade security, and you control your privacy settings.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Content Section -->
+    <div class="content-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="content-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-briefcase"></i> Recent Opportunities</h2>
+                            <a href="{% url 'opportunities' %}" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="panel-content">
+                            {% for opp in opportunities %}
+                            <div class="item-card opportunity-card">
+                                <div class="item-header">
+                                    <h5 class="item-title">{{ opp.title }}</h5>
+                                    <span class="item-badge opportunity-badge">Job</span>
+                                </div>
+                                <p class="item-description">{{ opp.description|truncatechars:120 }}</p>
+                                <div class="item-meta">
+                                    <span class="meta-item">
+                                        <i class="fas fa-user"></i> {{ opp.posted_by.username }}
+                                    </span>
+                                    <span class="meta-item">
+                                        <i class="fas fa-calendar"></i> {{ opp.date_posted|date:"M d, Y" }}
+                                    </span>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <h4>No opportunities yet</h4>
+                                <p>Be the first to share a career opportunity with the community!</p>
+                                {% if user.is_authenticated %}
+                                    <a href="{% url 'add_opportunity' %}" class="btn btn-primary btn-sm">Post Opportunity</a>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="content-panel">
+                        <div class="panel-header">
+                            <h2><i class="fas fa-comments"></i> Community Posts</h2>
+                            <a href="{% url 'posts' %}" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                        <div class="panel-content">
+                            {% for post in posts %}
+                            <div class="item-card post-card">
+                                <div class="item-header">
+                                    <div class="author-info">
+                                        <div class="author-avatar">
+                                            <i class="fas fa-user-circle"></i>
+                                        </div>
+                                        <div class="author-details">
+                                            <h6 class="author-name">{{ post.author.username }}</h6>
+                                            <span class="post-date">{{ post.date_posted|date:"M d, Y" }}</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <p class="item-description">{{ post.content|truncatechars:150 }}</p>
+                                <div class="item-actions">
+                                    <button class="action-btn">
+                                        <i class="fas fa-heart"></i> Like
+                                    </button>
+                                    <button class="action-btn">
+                                        <i class="fas fa-comment"></i> Comment
+                                    </button>
+                                </div>
+                            </div>
+                            {% empty %}
+                            <div class="empty-state">
+                                <div class="empty-icon">
+                                    <i class="fas fa-comments"></i>
+                                </div>
+                                <h4>No posts yet</h4>
+                                <p>Start the conversation and share your thoughts with the community!</p>
+                                {% if user.is_authenticated %}
+                                    <a href="{% url 'posts' %}" class="btn btn-primary btn-sm">Create Post</a>
+                                {% endif %}
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2>Ready to Connect?</h2>
+            <p>Join thousands of alumni who are already building their professional network</p>
+            {% if not user.is_authenticated %}
+                <a class="btn btn-primary btn-xl" href="{% url 'register' %}">
+                    <i class="fas fa-rocket"></i> Get Started Today
+                </a>
+            {% else %}
+                <a class="btn btn-primary btn-xl" href="{% url 'profile_list' %}">
+                    <i class="fas fa-users"></i> Find Your Network
+                </a>
+            {% endif %}
+        </div>
+    </section>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const splash = document.getElementById('splash-screen');
+        const content = document.getElementById('home-content');
+
+        setTimeout(() => {
+            splash.classList.remove('show');
+            splash.classList.add('hide');
+            content.classList.add('visible');
+        }, 2000);
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-in');
+                }
+            });
+        }, observerOptions);
+
+        // Observe feature cards and stat cards
+        document.querySelectorAll('.feature-card, .stat-card').forEach(card => {
+            observer.observe(card);
+        });
+    });
+</script>
+{% endblock %}

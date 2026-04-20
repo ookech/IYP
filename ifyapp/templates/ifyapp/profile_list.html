@@ -1,0 +1,51 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Discover Alumni</h1>
+    <p class="page-subtitle">Search across cohorts, skills, locations, and profiles.</p>
+</div>
+<div class="content-panel">
+    <form method="get" class="mb-4">
+        <div class="input-group">
+            <input type="text" name="q" class="form-control" placeholder="Search by name, cohort, skills, location..." value="{{ query }}">
+            <button class="btn btn-outline-secondary" type="submit">Search</button>
+        </div>
+    </form>
+    <div class="row g-4">
+        {% for profile in profiles %}
+    <div class="col-md-4 mb-4">
+        <div class="card profile-card h-100">
+            {% if profile.profile_picture %}
+                <img src="{{ profile.profile_picture.url }}" class="card-img-top" alt="Profile Picture" style="height: 200px; object-fit: cover;">
+            {% else %}
+                <div class="card-img-top bg-secondary d-flex align-items-center justify-content-center text-white" style="height: 200px;">
+                    <i class="fas fa-user fa-3x"></i>
+                </div>
+            {% endif %}
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">{{ profile.user.get_full_name|default:profile.user.username }}</h5>
+                <p class="card-text">{{ profile.bio|truncatechars:100 }}</p>
+                {% if profile.cohort %}
+                    <p class="card-text"><strong>Cohort:</strong> {{ profile.cohort }}</p>
+                {% endif %}
+                {% if profile.skills %}
+                    <p class="card-text"><strong>Skills:</strong> {{ profile.skills|truncatechars:50 }}</p>
+                {% endif %}
+                {% if profile.location %}
+                    <p class="card-text"><small class="text-muted">{{ profile.location }}</small></p>
+                {% endif %}
+                <a href="{% url 'profile_detail' profile.pk %}" class="btn btn-primary mt-auto">View Profile</a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+    </div>
+</div>
+{% if not profiles %}
+    <div class="text-center">
+        <p>No alumni found matching your search.</p>
+        <a href="{% url 'edit_profile' %}" class="btn btn-primary">Complete Your Profile</a>
+    </div>
+{% endif %}
+{% endblock %}

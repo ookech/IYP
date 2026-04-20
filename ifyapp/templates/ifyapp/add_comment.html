@@ -1,0 +1,16 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Add Comment</h1>
+    <p class="page-subtitle">Respond to the alumni post and keep the conversation going.</p>
+</div>
+<div class="form-panel">
+    <p><strong>Post:</strong> {{ post.content }}</p>
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+{% endblock %}

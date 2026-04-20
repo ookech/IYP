@@ -1,0 +1,15 @@
+{% extends 'ifyapp/base.html' %}
+
+{% block content %}
+<div class="page-header">
+    <h1>Create an Account</h1>
+    <p class="page-subtitle">Join the IYF alumni community with your personal profile.</p>
+</div>
+<div class="form-panel">
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-primary">Register</button>
+    </form>
+</div>
+{% endblock %}
